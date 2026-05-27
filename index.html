@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Sister Joy 🎉</title>
+
+<!-- ============================================================
+     FONTS — Change these Google Font links to use different fonts
+     Current: Playfair Display (headings) + Lato (body)
+     ============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================================================
+   COLOR PALETTE — Edit these CSS variables to change ALL colors
+   ============================================================ */
+:root {
+  /* PRIMARY PALETTE */
+  --gold: #fbb813;
+  --beige: #dfcabd;
+  --white: #ffffff;
+
+  /* TEXT */
+  --text-dark: #2f241f;
+  --text-soft: #6a5a52;
+
+  /* SHADOW / EFFECTS */
+  --shadow: rgba(251, 184, 19, 0.18);
+
+  /* ACCENTS (gold-based only) */
+  --accent-strong: #fbb813;
+  --accent-soft: rgba(251, 184, 19, 0.12);
+  --accent-glow: rgba(251, 184, 19, 0.25);
+
+  /* SURFACE TONES */
+  --surface-light: #f7f1ec;
+  --surface-mid: #efe3d9;
+}
+
+/* ============================================================
+   BASE RESET & GLOBAL
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--white);
+  color: var(--body-text);
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   FLOATING HEARTS & SPARKLES (background canvas layer)
+   ============================================================ */
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   1. WELCOME SCREEN
+   ============================================================ */
+#welcome {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(145deg, #f7f1ec 0%, #efe3d9 45%, #dfcabd 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  text-align: center;
+  padding: 2rem;
+}
+
+#welcome.fade-out {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.welcome-badge {
+  font-size: 3.8rem;
+  margin-bottom: 0.5rem;
+  animation: bounce 2s infinite;
+}
+
+/* ============================================================
+   EDIT: Change the main welcome heading here (also in HTML)
+   ============================================================ */
+.welcome-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  color: var(--text-dark);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 20px rgba(251, 184, 19, 0.18);
+}
+
+/* ============================================================
+   EDIT: Change the subtitle in the HTML below (section #welcome)
+   ============================================================ */
+.welcome-sub {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  color: var(--accent-strong);
+  margin-bottom: 2.6rem;
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.welcome-btn {
+  background: linear-gradient(135deg, #fbb813, #d89d0d);
+  color: white;
+  border: none;
+  padding: 1rem 2.8rem;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(251, 184, 19, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: pulse-btn 2.2s infinite;
+}
+.welcome-btn:hover {  transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 36px rgba(251, 184, 19, 0.42); }
+
+/* hearts floating behind welcome text */
+.wlc-hearts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.wlc-heart {
+  position: absolute;
+  font-size: 1.4rem;
+  animation: floatUp 6s ease-in infinite;
+  opacity: 0;
+}
+
+/* ============================================================
+   MAIN CONTENT (hidden under welcome overlay)
+   ============================================================ */
+#main-content { position: relative; z-index: 1; }
+
+/* ============================================================
+   SECTION WRAPPER UTILITIES
+   ============================================================ */
+.section-wrapper {
+  padding: 5rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  background: var(--surface-mid);
+  border-radius: 20px;
+  padding: 0.3rem 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.section-heading {
+  font-family: serif;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+.section-heading em { font-style: italic;  color: var(--accent-strong); }
+
+.section-divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, #fbb813, #dfcabd);
+  border-radius: 4px;
+  margin: 1rem 0 2.5rem;
+}
+
+/* ============================================================
+   SECTION BG BANDS
+   ============================================================ */
+.bg-pink  { background: var(--surface-light); }
+.bg-white { background: var(--white); }
+
+/* ============================================================
+   2. PHOTO GALLERY
+   ============================================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.4rem;
+}
+
+.gallery-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface-mid);
+  box-shadow: 0 6px 24px var(--shadow);
+  transition:
+    transform 0.35s cubic-bezier(.23,1,.32,1),
+    box-shadow 0.35s;
+  cursor: pointer;
+  position: relative;
+}
+
+.gallery-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 42px var(--shadow);
+}
+
+.gallery-card .photo-area {
+  width: 100%;
+
+  /* THIS fixes responsiveness */
+  aspect-ratio: 1 / 1;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 18px;
+}
+
+/* Placeholder gradient images (replace with real photos!) */
+.photo-1 { background-image: url(2I4A4530.jpg); }
+.photo-2 { background-image: url(2I4A4571.jpg) }
+.photo-3 { background-image: url(2I4A4577.jpg) }
+.photo-4 { background-image: url(2I4A4580.jpg) }
+.photo-5 { background-image: url(2I4A4615.jpg) }
+.photo-6 { background-image: url(2I4A4618.jpg) }
+
+.gallery-card .photo-label {
+  padding: 0.9rem 1.1rem 1rem;
+}
+
+/* ============================================================
+   EDIT PHOTO CAPTIONS: Change these in the HTML section below
+   ============================================================ */
+.photo-caption {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+.photo-year {
+  font-size: 0.76rem;
+  color: #b8966b;
+  margin-top: 0.15rem;
+  letter-spacing: 0.08em;
+}
+
+/* heart badge on hover */
+.gallery-card::after {
+  content: '🤍';
+  position: absolute;
+  top: 10px; right: 12px;
+  font-size: 1.3rem;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.gallery-card:hover::after { opacity: 1; transform: scale(1); }
+
+/* ============================================================
+   3. EMOTIONAL MESSAGE SECTION
+   ============================================================ */
+.message-card {
+  background: linear-gradient(135deg, #f7f1ec 0%, #efe3d9 100%);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  position: relative;
+  box-shadow: 0 10px 40px var(--shadow);
+  overflow: hidden;
+}
+.message-card::before {
+  content: '❝';
+  position: absolute;
+  top: -10px; left: 20px;
+  font-size: 8rem;
+  color: #b8966b;
+  opacity: 0.25;
+  font-family: 'Playfair Display', serif;
+  line-height: 1;
+}
+
+/* ============================================================
+   EDIT MESSAGE: Change the paragraph text inside .message-body
+   in the HTML below (section id="message")
+   ============================================================ */
+.message-body {
+  font-family: 'Lato', sans-serif;
+  font-size: clamp(1rem, 2.6vw, 1.18rem);
+  line-height: 1.9;
+  color: var(--body-text);
+  position: relative;
+  z-index: 1;
+}
+.message-body p { margin-bottom: 1.2rem; }
+.message-body p:last-child { margin-bottom: 0; }
+
+.message-signature {
+  margin-top: 2rem;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: var(--accent-strong);
+  text-align: right;
+}
+
+/* ============================================================
+   4. MEMORY TIMELINE
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 2.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #fbb813, #dfcabd, #fbb813);
+  border-radius: 4px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.8rem;
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+.timeline-dot {
+  position: absolute;
+  left: -2.1rem;
+  top: 4px;
+  width: 18px; height: 18px;
+  background: var(--white);
+  border: 3px solid var(--accent-strong);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--surface-mid);
+  transition: transform 0.3s;
+}
+.timeline-item.visible .timeline-dot { transform: scale(1.2); }
+
+.timeline-year {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.3rem 1.5rem;
+  box-shadow: 0 4px 18px var(--shadow);
+  border-left: 4px solid var(--beige);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.timeline-card:hover { box-shadow: 0 8px 30px var(--shadow); transform: translateX(5px); }
+
+/* ============================================================
+   EDIT TIMELINE MEMORIES: Find the section id="timeline"
+   in the HTML below and edit each .timeline-item block.
+   ============================================================ */
+.timeline-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--accent-strong);
+  margin-bottom: 0.4rem;
+}
+.timeline-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--body-text);
+}
+.timeline-emoji {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+/* ============================================================
+   5. MUSIC SECTION
+   ============================================================ */
+.music-section {
+  text-align: center;
+}
+.music-player {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  background: linear-gradient(135deg, #f7f1ec, #efe3d9);
+  border-radius: 28px;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 10px 40px var(--shadow);
+  max-width: 340px;
+  width: 100%;
+}
+.music-disc {
+  width: 100px; height: 100px;
+  background: linear-gradient(135deg, #fbb813, #d89d0d);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  box-shadow: 0 6px 24px rgba(251, 184, 19, 0.35);
+  position: relative;
+  transition: transform 0.3s;
+}
+.music-disc.spinning { animation: spin 4s linear infinite; }
+.music-disc::after {
+  content: '';
+  position: absolute;
+  width: 28px; height: 28px;
+  background: white;
+  border-radius: 50%;
+}
+
+.music-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.3rem;
+  color: var(--accent-strong);
+}
+.music-sub {
+  font-size: 0.85rem;
+  color: var(--accent-strong);
+  margin-top: -0.8rem;
+}
+
+/* ============================================================
+   EDIT MUSIC: Find id="music-source" in HTML and change the src
+   to your own audio file URL or local path.
+   Supported formats: .mp3, .ogg, .wav
+   ============================================================ */
+.music-btn {
+  background: linear-gradient(135deg, #fbb813, #d89d0d);
+  color: white;
+  border: none;
+  padding: 0.85rem 2.2rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 22px rgba(251, 184, 19, 0.3);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.music-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(251, 184, 19, 0.4); }
+
+.music-wave {
+  display: flex; gap: 4px; align-items: flex-end; height: 28px;
+}
+.music-wave span {
+  width: 4px;
+  color: var(--accent-strong);
+  border-radius: 3px;
+  animation: wave 1.2s ease-in-out infinite;
+}
+.music-wave.paused span { animation-play-state: paused; }
+.music-wave span:nth-child(1){ height:10px; animation-delay:0s; }
+.music-wave span:nth-child(2){ height:22px; animation-delay:.15s;}
+.music-wave span:nth-child(3){ height:16px; animation-delay:.3s; }
+.music-wave span:nth-child(4){ height:26px; animation-delay:.45s;}
+.music-wave span:nth-child(5){ height:12px; animation-delay:.6s; }
+
+/* ============================================================
+   6. FINAL SECTION
+   ============================================================ */
+#final {
+  min-height: 70vh;
+  background: linear-gradient(145deg, #dfcabd 0%, #efe3d9 50%, #f7f1ec 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================================
+   EDIT: Change the final message text in the HTML below
+   ============================================================ */
+.final-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  color: var(--white);
+  text-shadow: 0 4px 20px rgba(251, 184, 19, 0.3);
+  animation: glowPulse 3s ease-in-out infinite;
+  margin-bottom: 1.2rem;
+  line-height: 1.2;
+}
+
+.final-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+  color: rgba(255,255,255,0.88);
+  margin-bottom: 2.5rem;
+}
+
+.final-hearts {
+  display: flex; gap: 1rem;
+  font-size: 2rem;
+}
+.final-hearts span { animation: heartBeat 1.5s ease-in-out infinite; }
+.final-hearts span:nth-child(2){ animation-delay: 0.3s; }
+.final-hearts span:nth-child(3){ animation-delay: 0.6s; }
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-btn {
+  0%, 100% { box-shadow: 0 8px 28px rgba(251, 184, 19, 0.35); }
+  50% { box-shadow: 0 8px 40px rgba(251, 184, 19, 0.65); }
+}
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+  15%  { opacity: 0.8; }
+  85%  { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-160px) scale(1.1); }
+}
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 4px 20px rgba(251, 184, 19, 0.3); }
+  50% { text-shadow: 0 6px 40px rgba(251, 184, 19, 0.55), 0 0 60px rgba(251, 184, 19, 0.25); }
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.3); }
+  60% { transform: scale(0.95); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ============================================================
+   SCROLL REVEAL (used by multiple sections)
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   RESPONSIVE MOBILE TWEAKS
+   ============================================================ */
+@media (max-width: 600px) {
+  .section-wrapper { padding: 3.5rem 1.2rem; }
+  .message-card { padding: 2rem 1.4rem; }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  .gallery-card .photo-area {
+    aspect-ratio: 1 / 1;
+  }
+
+  .music-player { padding: 2rem 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========================================================
+     PARTICLE CANVAS (floating hearts & sparkles in bg)
+     Controlled via JavaScript at bottom of file
+     ======================================================== -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ============================================================
+     1. WELCOME SCREEN
+     EDIT: Change heading and subtitle text below
+     ============================================================ -->
+<div id="welcome">
+  <div class="wlc-hearts" id="wlc-hearts-container"></div>
+
+  <div class="welcome-badge">🎂</div>
+
+  <!-- EDIT: Main welcome heading -->
+  <h1 class="welcome-title">Happy Birthday,<br/>Sister Joy 🎉</h1>
+
+  <!-- EDIT: Welcome subtitle -->
+  <p class="welcome-sub">
+    Today the whole world gets a little more beautiful — because you're in it.
+  </p>
+
+  <button class="welcome-btn" onclick="closeWelcome()">
+    ✨ Tap to Continue
+  </button>
+</div>
+
+<!-- ============================================================
+     MAIN CONTENT (everything below the welcome screen)
+     ============================================================ -->
+<div id="main-content">
+
+  <!-- ===========================================================
+       2. PHOTO GALLERY
+       EDIT PHOTOS: Replace class photo-1, photo-2 etc with:
+         style="background-image: url('YOUR_IMAGE_URL');"
+       Or replace the CSS classes .photo-1 to .photo-6 in <style>
+       EDIT CAPTIONS: Change text inside .photo-caption & .photo-year
+       =========================================================== -->
+  <div class="bg-pink">
+    <div class="section-wrapper">
+      <h2 class="section-heading reveal">A Little Gallery<br/><em>of YOU</em></h2>
+      <div class="section-divider reveal"></div>
+
+      <div class="gallery-grid">
+
+        <!-- PHOTO CARD 1 — Replace photo-1 class or add style="background-image:url('...')" to .photo-area -->
+        <div class="gallery-card reveal">
+          <div class="photo-area photo-1"></div>
+        </div>
+
+        <!-- PHOTO CARD 2 -->
+        <div class="gallery-card reveal">
+          <div class="photo-area photo-2"></div>
+        </div>
+
+        <!-- PHOTO CARD 3 -->
+        <div class="gallery-card reveal">
+          <div class="photo-area photo-3"></div>
+        </div>
+
+        <!-- PHOTO CARD 4 -->
+        <div class="gallery-card reveal">
+          <div class="photo-area photo-4"></div>
+        </div>
+
+        <!-- PHOTO CARD 5 -->
+        <div class="gallery-card reveal">
+          <div class="photo-area photo-5"></div>
+        </div>
+
+        <!-- PHOTO CARD 6 -->
+        <div class="gallery-card reveal">
+          <div class="photo-area photo-6"></div>
+        </div>
+
+        <!-- ADD MORE PHOTO CARDS: Copy one of the blocks above and paste here -->
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================================================
+       3. EMOTIONAL MESSAGE SECTION
+       EDIT: Change all <p> text inside .message-body
+       =========================================================== -->
+  <section id="message" class="bg-white">
+    <div class="section-wrapper">
+      <span class="section-tag reveal">From My Heart</span>
+      <h2 class="section-heading reveal">A Letter<br/><em>Just for You</em></h2>
+      <div class="section-divider reveal"></div>
+
+      <div class="message-card reveal">
+        <div class="message-body">
+
+          <!-- EDIT: Change this entire message to your personal words -->
+          <p>
+            Words cannot fully express how grateful I am to God for blessing me with such an amazing sister. You are 
+            not just my sister, you have been like a mother, a guide, and my biggest supporter through everything in life. 
+            Even in moments when I messed up or didn't have things figured out, you still stood by me, corrected me, loved me,
+             and believed in me.
+
+          </p>
+
+          <p>
+            I'm so thankful for your patience, your care, and the way you always show up for me without hesitation. Having you 
+            in my life is one of the biggest blessings I could ever ask for.
+          </p>
+
+          <p>
+            You are also genuinely beautiful, inside and out. Your smile, your presence, your energy, everything about you carries
+             light. But even more than your looks, it’s your heart that makes you truly special. The way you love people, the way 
+             you care, and the way you keep pushing forward no matter what makes you someone I deeply admire.
+             I pray that this new year of your life brings you overflowing joy, peace, and success. May you grow in everything you do, 
+            ]may your mind be filled with fresh inspiration, and may you always find reasons to smile even on hard days.
+          </p>
+
+          <p>
+            Your light will never dim, instead it will keep growing brighter and brighter. God will continue to protect you, 
+            strengthen you, and guide you in every step you take. May your health remain strong, may peace follow you everywhere, 
+            and may doors of opportunities keep opening for you effortlessly.
+
+          </p>
+
+          <p>
+            Thank you for being my sister, my safe space, and someone I can always look up to. Thank you for being <em>you</em>.
+            I am so incredibly proud of the person you have become
+          </p>
+          <!-- END OF EDITABLE MESSAGE -->
+
+        </div>
+        <div class="message-signature">— I love you soo much ❤️</div>  <!-- EDIT SIGNATURE -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===========================================================
+       5. MUSIC SECTION
+       EDIT MUSIC: Change the <source> tag inside <audio id="bg-music">
+       Replace the src with your audio file URL or path.
+       Example: <source src="your-song.mp3" type="audio/mpeg">
+       =========================================================== -->
+  <section id="music" class="bg-white">
+    <div class="section-wrapper music-section">
+      <span class="section-tag reveal">Set the Mood</span>
+      <h2 class="section-heading reveal">A Song<br/><em>for You</em></h2>
+      <div class="section-divider reveal" style="margin: 1rem auto 2.5rem;"></div>
+
+      <div class="music-player reveal">
+        <div class="music-disc" id="music-disc">🎵</div>
+
+        <!-- EDIT MUSIC TITLE -->
+        <div class="music-title">Our Song 🎶</div>
+        <div class="music-sub">Press play to set the mood</div>
+
+        <div class="music-wave paused" id="music-wave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+          <span id="music-icon">▶</span>
+          <span id="music-label">Play Music</span>
+        </button>
+      </div>
+
+      <!-- ============================================================
+           EDIT MUSIC SOURCE HERE:
+           Replace 'YOUR_MUSIC_URL_HERE.mp3' with your audio file URL
+           You can use any hosted .mp3 or .ogg link
+           Example with a local file: src="birthday-song.mp3"
+           ============================================================ -->
+      <audio id="bg-music" loop>
+        <source src="Anendlessocean - Gratitude.mp3" type="audio/mpeg">
+        <!-- You can add a fallback: <source src="backup.ogg" type="audio/ogg"> -->
+      </audio>
+
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       6. FINAL SECTION
+       EDIT: Change .final-title and .final-subtitle text below
+       =========================================================== -->
+  <section id="final">
+    <!-- Animated floating hearts overlay -->
+    <div id="final-hearts" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+
+    <!-- EDIT: Final main message -->
+    <h2 class="final-title">I love you forever 🤍</h2>
+
+    <div class="final-hearts">
+      <span>💗</span>
+      <span>💖</span>
+      <span>💗</span>
+    </div>
+  </section>
+
+</div><!-- /main-content -->
+
+<!-- ============================================================
+     JAVASCRIPT
+     Controls: welcome screen, canvas particles, scroll reveals,
+     timeline animations, music toggle
+     ============================================================ -->
+<script>
+
+/* ---- 1. WELCOME SCREEN ---- */
+function closeWelcome() {
+  const el = document.getElementById('welcome');
+  el.classList.add('fade-out');
+  setTimeout(() => { el.style.display = 'none'; }, 900);
+}
+
+/* Welcome screen floating hearts */
+(function spawnWelcomeHearts() {
+  const container = document.getElementById('wlc-hearts-container');
+  const emojis = ['💗','💕','🌸','✨','💖','🌷','⭐','💝'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'wlc-heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.top  = (60 + Math.random() * 40) + '%';
+    h.style.animationDelay = (Math.random() * 5) + 's';
+    h.style.animationDuration = (4 + Math.random() * 4) + 's';
+    h.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    container.appendChild(h);
+  }
+})();
+
+/* ---- 2. BACKGROUND CANVAS PARTICLES (floating hearts & sparkles) ---- */
+(function initCanvas() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const symbols = ['💗','✨','🌸','💕','⭐','🌷'];
+
+  function Particle() {
+    this.reset = function() {
+      this.x = Math.random() * W;
+      this.y = H + 20;
+      this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+      this.size = 10 + Math.random() * 14;
+      this.speedY = 0.4 + Math.random() * 0.7;
+      this.speedX = (Math.random() - 0.5) * 0.6;
+      this.opacity = 0;
+      this.fadeIn = true;
+      this.life = 0;
+      this.maxLife = 160 + Math.random() * 120;
+    };
+    this.reset();
+    this.y = Math.random() * H; // spread on load
+    this.life = Math.random() * this.maxLife;
+    this.opacity = Math.random() * 0.3;
+  }
+
+  for (let i = 0; i < 28; i++) particles.push(new Particle());
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.life++;
+      p.y -= p.speedY;
+      p.x += p.speedX;
+      if (p.fadeIn && p.life < 30) p.opacity = p.life / 30 * 0.45;
+      else if (p.life > p.maxLife - 30) p.opacity = (p.maxLife - p.life) / 30 * 0.45;
+      else p.opacity = 0.35;
+
+      if (p.life >= p.maxLife) p.reset();
+
+      ctx.save();
+      ctx.globalAlpha = p.opacity;
+      ctx.font = p.size + 'px serif';
+      ctx.fillText(p.symbol, p.x, p.y);
+      ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---- 3. SCROLL REVEAL (for .reveal and .timeline-item elements) ---- */
+(function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    observer.observe(el);
+  });
+})();
+
+/* ---- 4. MUSIC TOGGLE ---- */
+let isPlaying = false;
+
+function toggleMusic() {
+  const audio  = document.getElementById('bg-music');
+  const btn    = document.getElementById('music-btn');
+  const icon   = document.getElementById('music-icon');
+  const label  = document.getElementById('music-label');
+  const disc   = document.getElementById('music-disc');
+  const wave   = document.getElementById('music-wave');
+
+  isPlaying = !isPlaying;
+  if (isPlaying) {
+    audio.play().catch(() => {
+      // If no audio source is set yet, show a friendly message
+      alert('🎵 Add your music file URL in the HTML!\nFind the comment "EDIT MUSIC SOURCE HERE" in the code.');
+      isPlaying = false;
+    });
+    icon.textContent  = '❚❚';
+    label.textContent = 'Pause';
+    disc.classList.add('spinning');
+    wave.classList.remove('paused');
+  } else {
+    audio.pause();
+    icon.textContent  = '▶';
+    label.textContent = 'Play Music';
+    disc.classList.remove('spinning');
+    wave.classList.add('paused');
+  }
+}
+
+/* ---- 5. FINAL SECTION FLOATING HEARTS ---- */
+(function spawnFinalHearts() {
+  const container = document.getElementById('final-hearts');
+  const hearts = ['💗','💖','🤍','💕','🌸','✨','💝'];
+  function addHeart() {
+    const h = document.createElement('div');
+    h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.cssText = `
+      position:absolute;
+      left:${Math.random()*100}%;
+      bottom:-30px;
+      font-size:${1.2 + Math.random()*1.5}rem;
+      animation: floatUp ${5 + Math.random()*5}s ease-in forwards;
+      opacity:0;
+      pointer-events:none;
+    `;
+    container.appendChild(h);
+    setTimeout(() => h.remove(), 10000);
+  }
+  setInterval(addHeart, 600);
+})();
+
+</script>
+</body>
+</html>
